@@ -25,21 +25,7 @@ Hoje aplico essas práticas no **Sentinela**, projeto próprio que vai do códig
 
 Backend de inteligência de mercado, em desenvolvimento. A API roda em uma VPS na Oracle Cloud e o processamento de dados é serverless na AWS.
 
-```mermaid
-flowchart TB
-    CI[Pull request, testes e imagem no GHCR] -->|deploy por SSH| API
-    subgraph oci [Oracle Cloud]
-        NGINX[nginx] --> API[FastAPI em Docker]
-    end
-    subgraph aws [AWS via Terraform]
-        SQS[SQS] --> LAMBDA[Lambda]
-        LAMBDA --> S3[S3]
-        LAMBDA --> DDB[DynamoDB]
-    end
-    API -->|consulta| DDB
-    API -->|OTLP| GRAFANA[Grafana Cloud]
-    GRAFANA -->|alertas| AVISOS[Discord e e-mail]
-```
+<img src="./assets/arquitetura.svg" width="100%" alt="Arquitetura do Sentinela: o GitHub Actions testa e publica a imagem no GHCR e faz o deploy por SSH na Oracle Cloud, onde a API FastAPI roda atrás do nginx. Na AWS, SQS e Lambda gravam no S3 e no DynamoDB, que a API consulta. A API envia telemetria ao Grafana Cloud, que alerta no Discord e por e-mail." />
 
 | Prática | Como está implementada | Onde ver |
 | :-- | :-- | :-- |
