@@ -26,11 +26,8 @@ Hoje aplico essas práticas no **Sentinela**, projeto próprio que vai do códig
 Backend de inteligência de mercado, em desenvolvimento. A API roda em uma VPS na Oracle Cloud e o processamento de dados é serverless na AWS.
 
 ```mermaid
-flowchart LR
-    subgraph entrega [Entrega]
-        PR[Pull request] --> CI[Lint, testes e build]
-        CI --> GHCR[Imagem no GHCR]
-    end
+flowchart TB
+    CI[Pull request, testes e imagem no GHCR] -->|deploy por SSH| API
     subgraph oci [Oracle Cloud]
         NGINX[nginx] --> API[FastAPI em Docker]
     end
@@ -39,7 +36,6 @@ flowchart LR
         LAMBDA --> S3[S3]
         LAMBDA --> DDB[DynamoDB]
     end
-    GHCR -->|deploy por SSH| API
     API -->|consulta| DDB
     API -->|OTLP| GRAFANA[Grafana Cloud]
     GRAFANA -->|alertas| AVISOS[Discord e e-mail]
