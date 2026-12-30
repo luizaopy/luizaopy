@@ -1,123 +1,77 @@
-<img width="100%" src="./luizhenrique.py.png.png" alt="Luiz Henrique - Backend Developer" />
+<p align="center">
+  <img src="./assets/header.svg" width="100%" alt="Luiz Henrique. DevOps, SRE e Cloud. Desenvolvedor Python que entrega, monitora e opera o que constrói." />
+</p>
 
-<br/>
+<p align="center">
+  <a href="https://www.linkedin.com/in/luizhenriquepy">LinkedIn</a>
+  &nbsp;|&nbsp;
+  <a href="mailto:luizhenrique.py@gmail.com">luizhenrique.py@gmail.com</a>
+  &nbsp;|&nbsp;
+  São José dos Campos, SP
+</p>
 
-<div align="center">
+<p align="center">
+  <a href="https://github.com/luizaopy/sentinela-api/actions/workflows/deploy.yml"><img src="https://github.com/luizaopy/sentinela-api/actions/workflows/deploy.yml/badge.svg?branch=main" alt="Status do deploy da sentinela-api" /></a>
+  <a href="https://github.com/luizaopy/infra-aws/actions/workflows/terraform.yml"><img src="https://github.com/luizaopy/infra-aws/actions/workflows/terraform.yml/badge.svg?branch=main" alt="Status do Terraform do infra-aws" /></a>
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&pause=1200&color=3B82F6&center=true&vCenter=true&width=760&lines=Backend+Developer+%7C+Python;APIs%2C+integra%C3%A7%C3%B5es+e+automa%C3%A7%C3%B5es;Evoluindo+em+DevOps%2C+Cloud+e+SRE" alt="Apresentação animada" />
+## Sobre
 
-<br/>
- 
-![Python](https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-APIs-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-Systems-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+Desenvolvedor Python com experiência em APIs e integrações entre ERP e e-commerce, em transição para **DevOps, SRE e Cloud**. Já fiz deploy de aplicações em produção com Docker e GitHub Actions em servidor Linux.
 
-</div>
+Hoje aplico essas práticas no **Sentinela**, projeto próprio que vai do código à operação: infraestrutura como código, deploy com rollback, SLO, alertas e postmortem.
 
----
+## Projeto principal: Sentinela
 
-## Sobre mim
+Backend de inteligência de mercado, em desenvolvimento. A API roda em uma VPS na Oracle Cloud e o processamento de dados é serverless na AWS.
 
-Sou desenvolvedor **Backend**, com foco em **Python, APIs e integrações entre sistemas**.
-
-Trabalho para construir aplicações confiáveis e fáceis de manter, lidando com regras de negócio, consumo de APIs externas, autenticação, persistência e sincronização de dados.
-
-Ao mesmo tempo, estou fortalecendo minha base em **Docker, Linux, Shell, redes, CI/CD, Cloud, segurança, observabilidade e monitoramento**. Meu objetivo é entender todo o ciclo de uma aplicação — da construção à entrega, execução e operação — e evoluir no caminho de **DevOps, DevSecOps e SRE**, sem perder uma base forte em Backend.
-
----
-
-## Backend
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,fastapi,flask,postgres&perline=4" alt="Tecnologias Backend" />
-
-</div>
-
-- Python, FastAPI e Flask
-- Desenvolvimento e consumo de APIs REST
-- Integrações entre sistemas e serviços externos
-- OAuth 2.0, JWT e API Keys
-- Webhooks, processamento e sincronização de dados
-- PostgreSQL, SQL e modelagem relacional
-- Testes, tratamento de erros e documentação de APIs
-
----
-
-## Engenharia, infraestrutura e operação
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=docker,linux,bash,git,githubactions,nginx&perline=6" alt="Infraestrutura e operação" />
-
-</div>
-
-Atualmente, venho aprofundando meus estudos e projetos em:
-
-- Docker e Docker Compose
-- Linux, Shell e administração de serviços
-- Git, GitHub e CI/CD
-- Redes, Nginx e proxy reverso
-- Cloud e fundamentos de infraestrutura
-- Logs, métricas, health checks e monitoramento
-- Observabilidade, segurança e práticas de DevSecOps
-- Fundamentos de confiabilidade e SRE
-
----
-
-## Projetos em destaque
-
-### 🛒 [Abandono de Carrinho](https://github.com/luizaopy/abandono-de-carrinho)
-
-API REST em **Python e Flask** para detecção e recuperação de carrinhos abandonados, com regras de negócio separadas por camadas, SQLAlchemy, agendamento de tarefas, validação, testes e envio de e-mails.
-
-`Python` `Flask` `SQLAlchemy` `REST API` `Pytest`
-
-### 💰 [Custo Tiny](https://github.com/luizaopy/custo_tiny)
-
-Aplicação integrada ao **Tiny ERP** para processamento de NF-e, cálculo de custos e sincronização com PostgreSQL, preparada para execução com Docker Compose.
-
-`Python` `PostgreSQL` `Docker` `API Integration` `SQLAlchemy`
-
-### 📡 [Upscope](https://github.com/luizaopy/upscope)
-
-Projeto open source voltado ao **monitoramento de APIs e serviços**, com health checks, métricas, alertas e observabilidade.
-
-`Monitoring` `APIs` `Observability` `DevOps`
-
----
-
-## Direção profissional
-
-```text
-Backend forte
-├── Python, APIs e integrações
-├── Bancos de dados e arquitetura
-└── Testes, segurança e confiabilidade
-
-Engenharia e operação
-├── Docker, Linux e Shell
-├── Redes, CI/CD e Cloud
-└── Observabilidade, DevSecOps e SRE
+```mermaid
+flowchart LR
+    subgraph entrega [Entrega]
+        PR[Pull request] --> CI[Lint, testes e build]
+        CI --> GHCR[Imagem no GHCR]
+    end
+    subgraph oci [Oracle Cloud]
+        NGINX[nginx] --> API[FastAPI em Docker]
+    end
+    subgraph aws [AWS via Terraform]
+        SQS[SQS] --> LAMBDA[Lambda]
+        LAMBDA --> S3[S3]
+        LAMBDA --> DDB[DynamoDB]
+    end
+    GHCR -->|deploy por SSH| API
+    API -->|consulta| DDB
+    API -->|OTLP| GRAFANA[Grafana Cloud]
+    GRAFANA -->|alertas| AVISOS[Discord e e-mail]
 ```
 
-Estou construindo uma base sólida para me tornar um profissional capaz de **desenvolver, entregar, proteger, monitorar e operar aplicações com qualidade**.
+| Prática | Como está implementada | Onde ver |
+| :-- | :-- | :-- |
+| Deploy com rollback | A versão nova sobe ao lado da atual e só recebe tráfego depois de responder ao health check | [remote-deploy.sh](https://github.com/luizaopy/sentinela-api/blob/main/deploy/remote-deploy.sh) |
+| Infraestrutura como código | Módulos Terraform, estado remoto com lock, `plan` no pull request e `apply` na `main` | [infra-aws](https://github.com/luizaopy/infra-aws) |
+| Pipeline sem chave fixa da AWS | O GitHub Actions assume uma role por OIDC | [github_oidc.tf](https://github.com/luizaopy/infra-aws/blob/main/envs/dev/github_oidc.tf) |
+| SLO e orçamento de erro | Meta de 99,5% em 14 dias, medida por sonda externa em três regiões | [slo.tf](https://github.com/luizaopy/infra-aws/blob/main/envs/dev/slo.tf) |
+| Observabilidade | Traces e métricas com OpenTelemetry; painel e alertas versionados em Terraform | [telemetry.py](https://github.com/luizaopy/sentinela-api/blob/main/app/telemetry.py) |
+| Resposta a incidentes | Teste de queda planejado, com linha do tempo, análise e ações | [Postmortem](https://github.com/luizaopy/sentinela-api/blob/main/docs/postmortems/2026-12-23-teste-de-queda-da-api.md) |
 
----
+**O que o teste de queda mostrou:** o alerta chegou em 5 min 38 s. A investigação revelou que a API não voltaria sozinha se o servidor reiniciasse. Depois da correção, ela voltou 26 segundos após a máquina ligar.
 
-## Atividade no GitHub
+## Tecnologias
 
-<div align="center">
+| Área | Ferramentas |
+| :-- | :-- |
+| Cloud | AWS (Lambda, SQS, S3, DynamoDB, IAM, CloudWatch, SNS), Oracle Cloud |
+| Infraestrutura | Terraform, Docker, Linux, nginx, systemd |
+| CI/CD | GitHub Actions, GHCR, OIDC |
+| Observabilidade | OpenTelemetry, Grafana Cloud, PromQL, monitoramento sintético |
+| Backend | Python, FastAPI, Flask, SQLAlchemy, PostgreSQL, pytest |
 
-<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=luizaopy&theme=tokyonight" alt="Estatísticas do GitHub" />
-<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=luizaopy&theme=tokyonight" alt="Linguagens mais utilizadas" />
+## Outro projeto
 
-<br/>
+**[abandono-de-carrinho](https://github.com/luizaopy/abandono-de-carrinho)**: API REST em Flask que detecta carrinhos abandonados e envia e-mails de recuperação, com regra de negócio separada por camadas, tarefas agendadas e testes.
 
-<img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=luizaopy&theme=tokyonight" alt="Resumo das contribuições no GitHub" />
+## Em andamento
 
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=130&section=footer&color=0:2563EB,50:1E3A8A,100:0D1117&text=Backend%20%E2%80%A2%20DevOps%20%E2%80%A2%20Cloud&fontColor=FFFFFF&fontSize=20&fontAlignY=70&animation=fadeIn" alt="Rodapé" />
+- Certificação AWS Certified Cloud Practitioner
+- Análise e Desenvolvimento de Sistemas na FIAP, com conclusão prevista para 2028
+- Próximos passos do Sentinela: HTTPS com domínio próprio, runbook e fundamentos de Kubernetes
